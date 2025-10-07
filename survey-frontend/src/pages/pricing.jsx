@@ -58,10 +58,19 @@ function Pricing() {
       <div className="relative font-bold">
         <div className="container mx-auto absolute z-[10] left-1/2 -translate-x-1/2 -top-[120px] lg:-top-[200px]">
           <div
-            className="grid grid-cols-1 lg:grid-cols-4"
+            className={`grid grid-cols-1 lg:grid-cols-4 ${
+              !isEnglish ? "lg-rtl" : ""
+            }`}
             data-aos="fade-up"
             data-aos-anchor-placement="center-bottom"
           >
+            <style jsx>{`
+              @media (min-width: 1024px) {
+                .lg-rtl {
+                  direction: rtl;
+                }
+              }
+            `}</style>
             <div className="flex flex-col items-center mb-12 lg:mb-0">
               <div
                 style={{
