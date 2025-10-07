@@ -23,21 +23,33 @@ import {
   FaEnvelope,
 } from "react-icons/fa";
 
-const InfoBlock = ({ title, icon, description, isLast }) => (
-  <div
-    className="
-      grid lg:grid-cols-[233px_5px_1fr] gap-6 items-center mb-10
-      w-full text-center lg:text-left
-    "
-  >
-    <div className="text-[#395692] text-2xl font-semibold leading-relaxed flex items-center text-left lg:pl-12 relative">
-      <span>{title}</span>
-      <span className="hidden lg:inline absolute text-3xl -left-[5px] animate-slightScale">
-        {icon}
-      </span>
+const InfoBlock = ({ title, icon, description, isLast }) => {
+  const { t, i18n } = useTranslation();
+  const isEnglish = i18n.language === "en";
 
-      <style>
-        {`
+  return (
+    <div
+      className={`
+        grid lg:grid-cols-[233px_5px_1fr] gap-6 items-center mb-10
+        w-full text-center lg:text-left
+        ${isEnglish ? "ltr" : "rtl"}
+      `}
+    >
+      <div
+        className={`text-[#395692] text-2xl font-semibold leading-relaxed flex items-center
+    ${isEnglish ? "text-left lg:pl-12" : "text-right lg:pr-12"}
+    relative`}
+      >
+        <span>{title}</span>
+        <span
+          className={`hidden lg:inline absolute text-3xl ${
+            isEnglish ? "-left-[5px]" : "-right-[5px]"
+          } animate-slightScale`}
+        >
+          {icon}
+        </span>
+        <style>
+          {`
     @tailwind base;
     @tailwind components;
     @tailwind utilities;
@@ -54,35 +66,45 @@ const InfoBlock = ({ title, icon, description, isLast }) => (
       animation: slightScale 3s infinite;
     }
   `}
-      </style>
+        </style>
+      </div>
+
+      <div className="hidden lg:block bg-[#F19303] w-[5px] min-h-[100px]" />
+
+      <ul
+        className={`hidden md:block text-md font-bold text-black leading-relaxed list-disc list-inside ${
+          isEnglish ? "text-left" : "text-right"
+        } `}
+      >
+        {" "}
+        {description.map((point, i) => (
+          <li key={i}>{point}</li>
+        ))}
+      </ul>
+
+      <div
+        className={`md:hidden w-full text-md font-bold text-black leading-relaxed ${
+          isEnglish ? "text-left" : "text-right"
+        } `}
+      >
+        {description.map((point, i) => (
+          <div
+            key={i}
+            className={`py-2 ${
+              i !== description.length - 1 ? "border-b border-gray-500" : ""
+            }`}
+          >
+            {point}
+          </div>
+        ))}
+      </div>
+
+      {!isLast && (
+        <div className="lg:hidden w-full h-[3px] bg-[#F19303] my-4"></div>
+      )}
     </div>
-
-    <div className="hidden lg:block bg-[#F19303] w-[5px] min-h-[100px]" />
-
-    <ul className="hidden md:block text-md font-bold text-black leading-relaxed list-disc list-inside text-left">
-      {description.map((point, i) => (
-        <li key={i}>{point}</li>
-      ))}
-    </ul>
-
-    <div className="md:hidden w-full text-md font-bold text-black leading-relaxed text-left">
-      {description.map((point, i) => (
-        <div
-          key={i}
-          className={`py-2 ${
-            i !== description.length - 1 ? "border-b border-gray-500" : ""
-          }`}
-        >
-          {point}
-        </div>
-      ))}
-    </div>
-
-    {!isLast && (
-      <div className="lg:hidden w-full h-[3px] bg-[#F19303] my-4"></div>
-    )}
-  </div>
-);
+  );
+};
 
 function PrivacyAndPoliciy() {
   const { t } = useTranslation();
